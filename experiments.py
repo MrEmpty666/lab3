@@ -12,7 +12,7 @@ from linear_models import (compare_classical_models, compute_metrics,
 
 SEED, TEST = 42, 0.2
 
-# --- 1. Регрессия ---
+#Регрессия
 df = pd.read_csv("Student_Performance.csv")
 df["Extracurricular Activities"] = (
     df["Extracurricular Activities"]
@@ -26,7 +26,7 @@ reg_data = RegressionInput(Xtr, ytr, Xte, yte)
 reg = train_linear_regression(reg_data)
 mse = float(np.mean((np.asarray(reg.predictions) - yte) ** 2))
 
-# --- 2. Классификация ---
+#Классификация
 g = pd.read_csv("german.csv", sep=";")
 yc = g.iloc[:, 0].to_numpy(int)
 if set(np.unique(yc)) == {1, 2}:
@@ -44,12 +44,12 @@ metrics = {
     "knn": asdict(base.knn),
 }
 
-# --- 3. JSON ---
+#JSON
 payload = {"linear_regression": {"test_mse": mse}, "classification": metrics}
 with open("experiment_results.json", "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False, indent=2)
 
-# --- 4. REPORT.md (без графиков) ---
+#REPORT.md
 names = {
     "own_logistic": "Собственная логистическая (GD)",
     "logistic_regression": "sklearn LogisticRegression",
